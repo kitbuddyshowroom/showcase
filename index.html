@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit Buddy Studio &mdash; 3D Stylized Environment &amp; Game Asset Portfolio</title>
+  <meta name="description" content="Kit Buddy Studio creates handcrafted, non-AI stylized 3D modular environments and interactive game-ready asset packs for Unity, Unreal Engine, and Godot." />
+  <style>
+    :root {
+      --bg: #0B111E;
+      --bg-card: #131C2E;
+      --bg-alt: #172338;
+      --gold: #E8BC6D;
+      --gold-dim: rgba(232, 188, 109, 0.25);
+      --text: #F3F5FA;
+      --muted: #B6C2D9;
+      --border: #26344F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 17, 30, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      font-size: 20px; font-weight: 800; letter-spacing: 1.2px; color: #FFF9EE;
+    }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top right, rgba(232,188,109,0.09), transparent 55%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center;
+    }
+    .kicker {
+      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.4px;
+      color: #11151E; background: var(--gold); padding: 5px 12px; border-radius: 4px;
+      margin-bottom: 16px; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 40px; line-height: 1.15; font-weight: 900; color: #FFFDF8;
+      margin-bottom: 16px;
+    }
+    .hero p { font-size: 16px; color: var(--muted); margin-bottom: 24px; }
+    .pillars { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: #EAE3D2; font-size: 13px; font-weight: 600;
+      padding: 7px 13px; border-radius: 6px;
+    }
+    .hero-img {
+      border-radius: 10px; overflow: hidden; border: 1.5px solid var(--gold-dim);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .hero-img img { width: 100%; display: block; }
+
+    /* Sections */
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 34px; }
+    .sec-head h2 { font-size: 28px; font-weight: 800; color: #FFF9EE; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    /* Portfolio Cards */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .card-tag {
+      font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: 0.8px;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .card h3 { font-size: 21px; font-weight: 800; color: #FFF; margin-bottom: 10px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+    .specs {
+      display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .sp {
+      background: var(--bg-alt); color: #DDE5F4; font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 4px;
+    }
+
+    /* Standards Grid */
+    .standards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .std-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 22px;
+    }
+    .std-box h3 { font-size: 16px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+    .std-box p { font-size: 14px; color: var(--muted); }
+
+    /* Support & Contact */
+    .contact-card {
+      background: var(--bg-card); border: 1.5px solid var(--gold-dim);
+      border-radius: 10px; padding: 32px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
+    }
+    .contact-card h3 { font-size: 22px; color: #FFF; margin-bottom: 8px; }
+    .contact-card p { font-size: 14px; color: var(--muted); }
+    .contact-info {
+      background: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 20px; font-size: 14px;
+    }
+    .contact-info div { margin-bottom: 10px; }
+    .contact-info div:last-child { margin-bottom: 0; }
+    .lbl { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; display: block; }
+    .val { color: #FFF; font-weight: 700; }
+
+    footer {
+      padding: 28px 0; text-align: center; font-size: 13px; color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cards, .standards, .contact-card { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">KIT <span>BUDDY</span> STUDIO</div>
+      <nav class="nav-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#standards">Technical Standards</a>
+        <a href="#contact">Support &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker">3D Game Environment Studio</div>
+        <h1>Handcrafted Stylized 3D Environments for Game Developers</h1>
+        <p>
+          Kit Buddy Studio designs modular, game-ready 3D interior &amp; exterior environment packs
+          with clean topology, seamless PBR materials, original fictional branding, and playable
+          interaction systems.
+        </p>
+        <div class="pillars">
+          <div class="pill">100% Non-AI Handcrafted</div>
+          <div class="pill">100% Original IP-Free</div>
+          <div class="pill">1m Metric Modular Grid</div>
+          <div class="pill">URP &amp; Multi-Engine Ready</div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="assets/img/deckvault_hero.jpg" alt="DeckVault Stylized TCG Shop Interior" />
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Selected Environment Packs</h2>
+        <p>Production-ready modular 3D worlds built for retail simulators, life sims, and stylized RPGs.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img src="assets/img/deckvault_sections.jpg" alt="DeckVault 6 Architectural Zones" />
+          <div class="card-body">
+            <div class="card-tag">261 Modular Assets &bull; 9 Tiers</div>
+            <h3>DeckVault &mdash; Stylized TCG, Collectibles &amp; Gacha Shop</h3>
+            <p>
+              A complete 24m &times; 20m boutique hobby store and 36m &times; 30m urban lot featuring
+              a flagship cashier counter, stocked retail gondolas, tournament arena, coffee pantry,
+              gacha &amp; claw arcade, and grading lab with playable Unity 6 URP systems.
+            </p>
+            <div class="specs">
+              <span class="sp">261 Prefabs</span>
+              <span class="sp">73 Shared PBR Materials</span>
+              <span class="sp">3 Live Lighting Moods</span>
+              <span class="sp">Interactive Pack Rip &amp; Holo</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/img/markethall_hero.jpg" alt="Market Hall Stylized Supermarket" />
+          <div class="card-body">
+            <div class="card-tag">215 Modular Assets &bull; 9 Tiers</div>
+            <h3>Market Hall &mdash; Stylized Supermarket &amp; Grocery Pack</h3>
+            <p>
+              A modular stylized supermarket environment complete with produce islands, refrigerated
+              aisles, bakery &amp; deli counters, checkout lanes, backroom logistics, and urban
+              exterior parking designed for shop simulator and tycoon games.
+            </p>
+            <div class="specs">
+              <span class="sp">215 Prefabs</span>
+              <span class="sp">2K Vector Packaging</span>
+              <span class="sp">Modular 2m / 4m Grid</span>
+              <span class="sp">Smart Colliders &amp; LOD</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="standards">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Studio Quality &amp; Technical Standards</h2>
+        <p>Every pack is verified against strict geometry, material, and engine-compatibility checklists.</p>
+      </div>
+      <div class="standards">
+        <div class="std-box">
+          <h3>Clean Metric Architecture</h3>
+          <p>Real-world 1 unit = 1 meter scale, 2m/4m snapping, floor pivots at Y = 0, and baked Y-up FBX orientation.</p>
+        </div>
+        <div class="std-box">
+          <h3>Shared PBR &amp; 2K Atlases</h3>
+          <p>Deduplicated shared materials with 1K seamless OpenGL PBR maps (Albedo, Normal, Roughness) and crisp 2K vector signage.</p>
+        </div>
+        <div class="std-box">
+          <h3>Documentation &amp; Support</h3>
+          <p>Every release ships with an illustrated PDF setup manual, organized prefabs, and responsive developer support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <div>
+          <h3>Developer Support &amp; Inquiries</h3>
+          <p>
+            Need technical assistance with any Kit Buddy Studio asset pack, render pipeline setup
+            (URP / HDRP / Built-in), or custom project questions? Reach out directly via email and
+            include your invoice or asset name for priority support.
+          </p>
+        </div>
+        <div class="contact-info">
+          <div>
+            <span class="lbl">Support Email</span>
+            <span class="val"><a href="mailto:diannahumarury@gmail.com">diannahumarury@gmail.com</a></span>
+          </div>
+          <div>
+            <span class="lbl">Response Time</span>
+            <span class="val">Within 24&ndash;48 Business Hours</span>
+          </div>
+          <div>
+            <span class="lbl">Supported Pipelines</span>
+            <span class="val">Unity 6 URP, HDRP, Built-in &bull; FBX / glTF 2.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Kit Buddy Studio. All original fictional brands &amp; 3D assets crafted without generative AI.
+    </div>
+  </footer>
+
+</body>
+</html>
