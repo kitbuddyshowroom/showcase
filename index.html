@@ -3,143 +3,521 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kit Buddy Studio &mdash; 3D Stylized Environment &amp; Game Asset Portfolio</title>
-  <meta name="description" content="Kit Buddy Studio creates handcrafted, non-AI stylized 3D modular environments and interactive game-ready asset packs for Unity, Unreal Engine, and Godot." />
+  <title>KitBuddy Studio &mdash; Handcrafted 3D Environments &amp; AA PBR Asset Packs</title>
+  <meta name="description" content="KitBuddy Studio creates 100% handcrafted, non-AI 3D modular environments &mdash; from grounded AA realistic PBR workshops to vibrant stylized worlds and retail sim packs." />
+  <link rel="icon" type="image/png" href="assets/img/kitbuddy_head.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0B111E;
-      --bg-card: #131C2E;
-      --bg-alt: #172338;
-      --gold: #E8BC6D;
-      --gold-dim: rgba(232, 188, 109, 0.25);
-      --text: #F3F5FA;
-      --muted: #B6C2D9;
-      --border: #26344F;
+      --bg: #081021;
+      --bg-surface: #0F1C36;
+      --bg-elev: #152546;
+      --bg-glass: rgba(8, 16, 33, 0.86);
+      --gold: #FFC220;
+      --amber: #E8961E;
+      --gold-soft: rgba(255, 194, 32, 0.14);
+      --gold-border: rgba(255, 194, 32, 0.34);
+      --blue: #2B8BFF;
+      --blue-deep: #0062D1;
+      --green: #22C57E;
+      --text: #F2F6FF;
+      --muted: #A9B8D4;
+      --muted-dim: #7C8FB2;
+      --border: rgba(140, 174, 232, 0.16);
+      --border-strong: rgba(140, 174, 232, 0.28);
+      --radius: 14px;
+      --shadow: 0 24px 60px rgba(2, 7, 18, 0.55);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: var(--gold); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    /* Header */
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 900px 560px at 84% -8%, rgba(0, 98, 209, 0.24), transparent 62%),
+        radial-gradient(ellipse 760px 480px at 10% 18%, rgba(255, 194, 32, 0.10), transparent 60%),
+        url("assets/img/bg_blueprint_grid.png");
+      background-size: auto, auto, 384px 384px;
+      background-attachment: fixed, fixed, scroll;
+      color: var(--text);
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--gold); text-decoration: none; transition: color 0.18s ease, opacity 0.18s ease; }
+    a:hover { color: #FFD966; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .display { font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif; }
+
+    /* ================= HEADER ================= */
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 17, 30, 0.92);
-      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 60;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      height: 68px;
+      min-height: 74px; gap: 20px;
     }
     .brand {
-      font-size: 20px; font-weight: 800; letter-spacing: 1.2px; color: #FFF9EE;
+      display: flex; align-items: center; gap: 13px;
+      color: #FFFFFF; text-decoration: none;
     }
-    .brand span { color: var(--gold); }
-    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 600; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--gold); text-decoration: none; }
+    .brand:hover { color: #FFFFFF; }
+    .brand-avatar {
+      width: 42px; height: 42px; padding: 4px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #162952, #0C1730);
+      border: 1.5px solid var(--gold-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-avatar img {
+      width: 32px; height: 32px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 20px; font-weight: 800; letter-spacing: 1px;
+    }
+    .brand-name span { color: var(--gold); }
+    .brand-sub {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--muted-dim); margin-top: 2px;
+    }
 
-    /* Hero */
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: #091121 !important; font-weight: 800; font-size: 13px;
+      padding: 9px 16px; border-radius: 8px; letter-spacing: 0.3px;
+      box-shadow: 0 6px 20px rgba(255, 194, 32, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(255, 194, 32, 0.38); }
+
+    /* ================= HERO ================= */
     .hero {
-      padding: 64px 0 48px;
+      padding: 58px 0 54px;
       border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at top right, rgba(232,188,109,0.09), transparent 55%);
     }
     .hero-grid {
-      display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center;
+      display: grid; grid-template-columns: 1.02fr 1.12fr; gap: 42px; align-items: center;
     }
-    .kicker {
-      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.4px;
-      color: #11151E; background: var(--gold); padding: 5px 12px; border-radius: 4px;
-      margin-bottom: 16px; text-transform: uppercase;
+    .hero-grid > *, .spot-gallery > *, .cards > *, .stores-grid > *, .standards > * { min-width: 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(34, 197, 126, 0.12);
+      border: 1px solid rgba(34, 197, 126, 0.38);
+      color: #6CF0B5;
+      font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 6px 13px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .eyebrow .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 10px var(--green);
     }
     .hero h1 {
-      font-size: 40px; line-height: 1.15; font-weight: 900; color: #FFFDF8;
-      margin-bottom: 16px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 46px; line-height: 1.08; font-weight: 800; letter-spacing: -0.6px;
+      color: #FFFFFF; margin-bottom: 18px;
     }
-    .hero p { font-size: 16px; color: var(--muted); margin-bottom: 24px; }
-    .pillars { display: flex; flex-wrap: wrap; gap: 10px; }
-    .pill {
-      background: var(--bg-card); border: 1px solid var(--border);
-      color: #EAE3D2; font-size: 13px; font-weight: 600;
-      padding: 7px 13px; border-radius: 6px;
+    .hero h1 .accent {
+      background: linear-gradient(90deg, #FFD35A 0%, #FF9E2C 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .hero-img {
-      border-radius: 10px; overflow: hidden; border: 1.5px solid var(--gold-dim);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    .hero-lead {
+      font-size: 16px; color: var(--muted); max-width: 530px; margin-bottom: 24px;
     }
-    .hero-img img { width: 100%; display: block; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 800;
+      letter-spacing: 0.2px; cursor: pointer; border: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: #091121; box-shadow: 0 10px 28px rgba(255, 194, 32, 0.24);
+    }
+    .btn-primary:hover { color: #091121; transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255, 194, 32, 0.36); }
+    .btn-secondary {
+      background: rgba(15, 28, 54, 0.85); color: #F2F6FF;
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover { color: var(--gold); border-color: var(--gold-border); transform: translateY(-2px); }
 
-    /* Sections */
-    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
-    .sec-head { margin-bottom: 34px; }
-    .sec-head h2 { font-size: 28px; font-weight: 800; color: #FFF9EE; margin-bottom: 6px; }
-    .sec-head p { color: var(--muted); font-size: 15px; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    }
+    .kpi {
+      background: rgba(15, 28, 54, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 13px;
+    }
+    .kpi .v {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px; font-weight: 800; color: #FFFFFF; line-height: 1.1;
+    }
+    .kpi .v span { color: var(--gold); }
+    .kpi .k {
+      font-size: 11px; font-weight: 700; color: var(--muted-dim);
+      text-transform: uppercase; letter-spacing: 0.6px; margin-top: 4px;
+    }
 
-    /* Portfolio Cards */
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    /* Interactive Hero Stage */
+    .stage-card {
+      background: linear-gradient(180deg, rgba(21, 37, 70, 0.92), rgba(12, 23, 46, 0.96));
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px; padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .stage-main {
+      position: relative; border-radius: 10px; overflow: hidden;
+      aspect-ratio: 16 / 9; background: #050912; cursor: zoom-in;
+    }
+    .stage-main img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .stage-main:hover img { transform: scale(1.025); }
+    .stage-overlay {
+      position: absolute; left: 12px; right: 12px; bottom: 12px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+      pointer-events: none;
+    }
+    .stage-cap {
+      background: rgba(8, 16, 33, 0.88);
+      backdrop-filter: blur(8px);
+      border-left: 3px solid var(--gold);
+      padding: 8px 12px; border-radius: 6px;
+    }
+    .stage-cap strong { display: block; font-size: 13px; color: #FFFFFF; letter-spacing: 0.3px; }
+    .stage-cap span { font-size: 11.5px; color: var(--muted); }
+    .stage-zoom {
+      background: rgba(8, 16, 33, 0.85); color: var(--gold);
+      border: 1px solid var(--gold-border); border-radius: 6px;
+      font-size: 11px; font-weight: 800; padding: 6px 10px; letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .stage-thumbs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .sthumb {
+      position: relative; border-radius: 7px; overflow: hidden;
+      border: 2px solid transparent; padding: 0; background: #09101E;
+      aspect-ratio: 16 / 9; cursor: pointer; opacity: 0.72;
+      transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .sthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sthumb:hover { opacity: 0.95; transform: translateY(-1px); }
+    .sthumb.active { opacity: 1; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 194, 32, 0.25); }
+    .sthumb span {
+      position: absolute; left: 4px; right: 4px; bottom: 4px;
+      background: rgba(8, 16, 33, 0.82); color: #F2F6FF;
+      font-size: 10px; font-weight: 700; padding: 2px 5px; border-radius: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
+    }
+
+    /* ================= SECTIONS ================= */
+    section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+    .sec-top {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .sec-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px; font-weight: 700; color: var(--gold);
+      letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .sec-top h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 32px; font-weight: 800; color: #FFFFFF; line-height: 1.15;
+    }
+    .sec-top p { color: var(--muted); font-size: 15px; max-width: 620px; margin-top: 6px; }
+
+    /* ================= FLAGSHIP SPOTLIGHT (KRONWERK) ================= */
+    .spotlight {
+      background: linear-gradient(155deg, rgba(19, 34, 66, 0.94) 0%, rgba(12, 22, 42, 0.98) 65%, rgba(36, 26, 22, 0.92) 100%);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 18px; overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .spot-gallery {
+      display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; padding: 14px 14px 0; align-items: stretch;
+    }
+    .spot-main, .spot-side-item {
+      position: relative; border-radius: 10px; overflow: hidden;
+      background: #060B15; cursor: zoom-in; border: 1px solid var(--border);
+    }
+    .spot-main { height: 100%; min-height: 360px; }
+    .spot-side { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; }
+    .spot-side-item { aspect-ratio: 16 / 9; }
+    .spot-main img, .spot-side-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .spot-main:hover img, .spot-side-item:hover img { transform: scale(1.03); }
+    .img-badge {
+      position: absolute; left: 10px; bottom: 10px;
+      background: rgba(8, 16, 33, 0.86); color: #F2F6FF;
+      border-left: 3px solid var(--amber);
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 4px;
+    }
+
+    .spot-body { padding: 26px 28px 28px; }
+    .spot-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 5px;
+    }
+    .chip-amber { background: linear-gradient(135deg, var(--gold), var(--amber)); color: #0A101D; }
+    .chip-blue { background: rgba(43, 139, 255, 0.16); color: #7CC0FF; border: 1px solid rgba(43, 139, 255, 0.36); }
+    .chip-green { background: rgba(34, 197, 126, 0.14); color: #6EF2B7; border: 1px solid rgba(34, 197, 126, 0.34); }
+    .chip-slate { background: rgba(255, 255, 255, 0.06); color: #DCE6F7; border: 1px solid var(--border); }
+
+    .spot-body h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px; font-weight: 800; color: #FFFFFF; line-height: 1.15;
+    }
+    .spot-desc { color: var(--muted); font-size: 15px; margin: 10px 0 20px; max-width: 860px; }
+    .spot-metrics {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px;
+    }
+    .smet {
+      background: rgba(8, 16, 33, 0.65); border: 1px solid var(--border);
+      border-radius: 9px; padding: 11px 12px;
+    }
+    .smet .sv { font-family: "Space Grotesk", sans-serif; font-size: 19px; font-weight: 800; color: var(--gold); }
+    .smet .sk { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .brands-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+    .brands-bar strong { color: #FFFFFF; margin-right: 4px; }
+    .brand-tag {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+      background: rgba(255, 194, 32, 0.08); border: 1px solid rgba(255, 194, 32, 0.25);
+      color: #FFE08A; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.6px;
+    }
+
+    /* ================= FILTERABLE CATALOG ================= */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fbtn {
+      background: rgba(15, 28, 54, 0.85); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 15px; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .fbtn:hover { color: #FFFFFF; border-color: var(--border-strong); }
+    .fbtn.active {
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: #091121; border-color: transparent;
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card.featured-wide {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1.15fr 1fr;
+    }
+    .card.featured-wide .card-media { height: 100%; aspect-ratio: auto; min-height: 300px; }
     .card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+      background: rgba(15, 28, 54, 0.90);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
-    .card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
-    .card-tag {
-      font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: 0.8px;
-      text-transform: uppercase; margin-bottom: 6px;
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+      box-shadow: 0 20px 44px rgba(2, 7, 18, 0.5);
     }
-    .card h3 { font-size: 21px; font-weight: 800; color: #FFF; margin-bottom: 10px; }
-    .card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+    .card.hidden { display: none; }
+    .card-media {
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+      background: #060B15; cursor: zoom-in;
+    }
+    .card-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.04); }
+    .card-corner {
+      position: absolute; top: 12px; left: 12px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 5px;
+      background: rgba(8, 16, 33, 0.88); color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+    .card-corner.aa {
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: #091121; border: none;
+    }
+    .card-body { padding: 22px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+    .card-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px; font-weight: 700; color: var(--gold);
+      letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .card h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 21px; font-weight: 800; color: #FFFFFF; margin-bottom: 10px; line-height: 1.22;
+    }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; flex: 1; }
     .specs {
-      display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px;
+      display: flex; flex-wrap: wrap; gap: 7px; padding-top: 14px;
       border-top: 1px solid var(--border);
     }
     .sp {
-      background: var(--bg-alt); color: #DDE5F4; font-size: 12px; font-weight: 600;
-      padding: 4px 10px; border-radius: 4px;
+      background: var(--bg-elev); color: #DDE8FA;
+      border: 1px solid rgba(140, 174, 232, 0.14);
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 5px;
     }
 
-    /* Standards Grid */
-    .standards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    /* ================= STANDARDS ================= */
+    .standards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .std-box {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 8px; padding: 22px;
+      background: rgba(15, 28, 54, 0.86);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px; padding: 22px;
     }
-    .std-box h3 { font-size: 16px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
-    .std-box p { font-size: 14px; color: var(--muted); }
+    .std-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 10px;
+    }
+    .std-box h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px; font-weight: 800; color: #FFFFFF; margin-bottom: 8px;
+    }
+    .std-box p { font-size: 13.5px; color: var(--muted); }
 
-    /* Support & Contact */
-    .contact-card {
-      background: var(--bg-card); border: 1.5px solid var(--gold-dim);
-      border-radius: 10px; padding: 32px;
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
+    /* ================= STOREFRONTS & CONTACT ================= */
+    .stores-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: stretch; }
+    .store-panel, .contact-panel {
+      background: rgba(15, 28, 54, 0.90);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 30px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .contact-card h3 { font-size: 22px; color: #FFF; margin-bottom: 8px; }
-    .contact-card p { font-size: 14px; color: var(--muted); }
-    .contact-info {
-      background: var(--bg-alt); border: 1px solid var(--border);
-      border-radius: 8px; padding: 20px; font-size: 14px;
+    .store-panel { border-color: var(--gold-border); }
+    .store-panel h3, .contact-panel h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 24px; font-weight: 800; color: #FFFFFF; margin-bottom: 10px;
     }
-    .contact-info div { margin-bottom: 10px; }
-    .contact-info div:last-child { margin-bottom: 0; }
-    .lbl { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; display: block; }
-    .val { color: #FFF; font-weight: 700; }
+    .store-panel p, .contact-panel p { font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
+    .store-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .slink {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 12px; text-align: center;
+      color: #FFFFFF; display: block;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .slink:hover { transform: translateY(-2px); border-color: var(--gold); color: var(--gold); }
+    .slink strong { display: block; font-size: 14px; font-weight: 800; }
+    .slink span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
+    .contact-list {
+      background: rgba(8, 16, 33, 0.65); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .cl-lbl {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted-dim);
+      text-transform: uppercase; letter-spacing: 0.8px; display: block;
+    }
+    .cl-val { font-size: 14.5px; font-weight: 700; color: #FFFFFF; }
+
+    /* ================= FOOTER ================= */
     footer {
-      padding: 28px 0; text-align: center; font-size: 13px; color: var(--muted);
+      padding: 34px 0 42px; font-size: 13px; color: var(--muted-dim);
     }
+    .foot-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .foot-brand { display: flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 700; }
+    .foot-brand img { width: 24px; height: 24px; image-rendering: pixelated; }
 
-    @media (max-width: 860px) {
-      .hero-grid, .cards, .standards, .contact-card { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 32px; }
+    /* ================= LIGHTBOX MODAL ================= */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(4, 9, 20, 0.92);
+      backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center;
+      padding: 28px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner {
+      position: relative; max-width: 1160px; width: 100%;
+      background: #0C162B; border: 1.5px solid var(--gold-border);
+      border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+    .lb-inner img { width: 100%; max-height: 76vh; object-fit: contain; background: #050912; display: block; }
+    .lb-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 14px 18px; background: #0E1B34; border-top: 1px solid var(--border);
+    }
+    .lb-cap { font-size: 14px; font-weight: 700; color: #FFFFFF; }
+    .lb-ctrls { display: flex; gap: 8px; }
+    .lb-btn {
+      background: var(--bg-elev); color: #FFFFFF; border: 1px solid var(--border-strong);
+      border-radius: 7px; padding: 7px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .lb-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero-grid, .spot-gallery, .stores-grid { grid-template-columns: 1fr; }
+      .card.featured-wide { grid-column: auto; display: flex; }
+      .card.featured-wide .card-media { aspect-ratio: 16 / 9; min-height: 0; }
+      .standards { grid-template-columns: repeat(2, 1fr); }
+      .spot-metrics { grid-template-columns: repeat(3, 1fr); }
+      .hero h1 { font-size: 38px; }
+    }
+    @media (max-width: 720px) {
+      .container { padding: 0 16px; }
+      .nav { min-height: 64px; gap: 10px; }
+      .brand { gap: 9px; }
+      .brand-avatar { width: 36px; height: 36px; }
+      .brand-avatar img { width: 26px; height: 26px; }
+      .brand-name { font-size: 16px; letter-spacing: 0.5px; }
+      .brand-sub { font-size: 9.5px; letter-spacing: 0.8px; }
+      .nav-links { gap: 8px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+      .eyebrow { font-size: 10.5px; letter-spacing: 0.6px; padding: 5px 10px; }
+      .cards, .standards, .store-links { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .spot-metrics { grid-template-columns: repeat(2, 1fr); }
+      .spot-main { min-height: 210px; aspect-ratio: 16 / 9; }
+      .stage-thumbs { grid-template-columns: repeat(2, 1fr); }
+      .stage-zoom { display: none; }
+      .hero { padding: 34px 0 38px; }
+      .hero h1 { font-size: 29px; }
+      .spot-body { padding: 18px; }
+      .store-panel, .contact-panel { padding: 22px; }
     }
   </style>
 </head>
@@ -147,11 +525,21 @@
 
   <header>
     <div class="container nav">
-      <div class="brand">KIT <span>BUDDY</span> STUDIO</div>
+      <a class="brand" href="#">
+        <div class="brand-avatar">
+          <img src="assets/img/kitbuddy_head.png" alt="KitBuddy Mascot" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">KIT<span>BUDDY</span> STUDIO</div>
+          <div class="brand-sub">100% Non-AI 3D Asset Kits</div>
+        </div>
+      </a>
       <nav class="nav-links">
-        <a href="#portfolio">Portfolio</a>
-        <a href="#standards">Technical Standards</a>
-        <a href="#contact">Support &amp; Contact</a>
+        <a href="#flagship">Flagship AA</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#standards">Pipeline</a>
+        <a href="#contact">Support</a>
+        <a class="nav-cta" href="https://kitbuddy.itch.io/" target="_blank" rel="noopener">Visit itch.io &rarr;</a>
       </nav>
     </div>
   </header>
@@ -159,68 +547,273 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="kicker">3D Game Environment Studio</div>
-        <h1>Handcrafted Stylized 3D Environments for Game Developers</h1>
-        <p>
-          Kit Buddy Studio designs modular, game-ready 3D interior &amp; exterior environment packs
-          with clean topology, seamless PBR materials, original fictional branding, and playable
-          interaction systems.
+        <div class="eyebrow"><span class="dot"></span> 100% Handcrafted Non-AI &bull; 3D Game Asset Studio</div>
+        <h1>Modular 3D Worlds &mdash; From <span class="accent">Stylized Sims</span> to <span class="accent">AA Realistic PBR</span></h1>
+        <p class="hero-lead">
+          KitBuddy Studio builds clean, game-ready 3D environments and prop libraries on a real-world
+          1m metric grid &mdash; featuring baked PBR textures, original IP-free brands, 3-tier LODs,
+          and playable interactive demo scenes out of the box.
         </p>
-        <div class="pillars">
-          <div class="pill">100% Non-AI Handcrafted</div>
-          <div class="pill">100% Original IP-Free</div>
-          <div class="pill">1m Metric Modular Grid</div>
-          <div class="pill">URP &amp; Multi-Engine Ready</div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#flagship">Explore KRONWERK AA Pack</a>
+          <a class="btn btn-secondary" href="#catalog">Browse All 5 Packs</a>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi"><div class="v">986<span>+</span></div><div class="k">Handcrafted Assets</div></div>
+          <div class="kpi"><div class="v">5</div><div class="k">Commercial Packs</div></div>
+          <div class="kpi"><div class="v">0<span>%</span></div><div class="k">Generative AI</div></div>
+          <div class="kpi"><div class="v">37<span>/37</span></div><div class="k">Validator Standard</div></div>
         </div>
       </div>
-      <div class="hero-img">
-        <img src="assets/img/deckvault_hero.jpg" alt="DeckVault Stylized TCG Shop Interior" />
+
+      <div class="stage-card">
+        <div class="stage-main" id="heroStageMain" data-lightbox-src="assets/img/kronwerk_hero.jpg" data-lightbox-cap="KRONWERK AA Realistic Garage &mdash; 12m x 8m Playable Service Bay &amp; 1992 KORVUS 2000 GT">
+          <img id="heroMainImg" src="assets/img/kronwerk_hero.jpg" alt="KRONWERK Heavy Workshop &amp; Auto Garage Hero View" />
+          <div class="stage-overlay">
+            <div class="stage-cap">
+              <strong id="heroCapTitle">KRONWERK &mdash; Heavy Workshop &amp; Auto Garage (NEW)</strong>
+              <span id="heroCapSub">64 AA Realistic PBR Assets &bull; Hero Open-Hood Car &bull; 12m &times; 8m Bay</span>
+            </div>
+            <div class="stage-zoom">Click to Zoom</div>
+          </div>
+        </div>
+        <div class="stage-thumbs">
+          <button class="sthumb active" type="button"
+            data-src="assets/img/kronwerk_hero.jpg"
+            data-title="KRONWERK &mdash; Heavy Workshop &amp; Auto Garage (NEW)"
+            data-sub="64 AA Realistic PBR Assets &bull; Hero Open-Hood Car &bull; 12m &times; 8m Bay">
+            <img src="assets/img/kronwerk_hero.jpg" alt="KRONWERK Bay" />
+            <span>KRONWERK AA</span>
+          </button>
+          <button class="sthumb" type="button"
+            data-src="assets/img/island_hero.jpg"
+            data-title="Stylized Island Biome &mdash; Coastal Forest &amp; Camp"
+            data-sub="216 Modular Prefabs &bull; 256m &times; 256m Island &bull; 5 Custom URP Shaders">
+            <img src="assets/img/island_hero.jpg" alt="Stylized Island Biome" />
+            <span>Island Biome</span>
+          </button>
+          <button class="sthumb" type="button"
+            data-src="assets/img/burgerbite_hero.jpg"
+            data-title="BurgerBite &mdash; Fast Food &amp; Drive-Thru"
+            data-sub="230 Modular Prefabs &bull; 36m &times; 28m Lot &bull; 360&deg; Drive-Thru Loop">
+            <img src="assets/img/burgerbite_hero.jpg" alt="BurgerBite Fast Food" />
+            <span>BurgerBite</span>
+          </button>
+          <button class="sthumb" type="button"
+            data-src="assets/img/deckvault_grand.jpg"
+            data-title="DeckVault &mdash; Stylized TCG &amp; Collectibles Shop"
+            data-sub="261 Modular Prefabs &bull; 24m &times; 20m Boutique Store &bull; Interactive Pack Rip">
+            <img src="assets/img/deckvault_grand.jpg" alt="DeckVault TCG Shop" />
+            <span>DeckVault</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="portfolio">
+  <!-- ================= FLAGSHIP AA SPOTLIGHT ================= -->
+  <section id="flagship">
     <div class="container">
-      <div class="sec-head">
-        <h2>Selected Environment Packs</h2>
-        <p>Production-ready modular 3D worlds built for retail simulators, life sims, and stylized RPGs.</p>
+      <div class="sec-top">
+        <div>
+          <div class="sec-kicker">Latest Milestone &bull; Grounded Realistic Tier</div>
+          <h2>Flagship Release: KRONWERK Auto Garage</h2>
+          <p>Our leap into grounded AA realistic PBR production &mdash; engineered for mechanic simulators, automotive repair titles, VR training bays, and industrial survival games.</p>
+        </div>
       </div>
 
-      <div class="cards">
-        <article class="card">
-          <img src="assets/img/deckvault_sections.jpg" alt="DeckVault 6 Architectural Zones" />
+      <div class="spotlight">
+        <div class="spot-gallery">
+          <div class="spot-main" data-lightbox-src="assets/img/kronwerk_car_lift.jpg" data-lightbox-cap="1992 KORVUS 2000 GT (Open DOHC Turbo Engine Bay) on 4-Ton Asymmetric 2-Post Hydraulic Lift">
+            <img src="assets/img/kronwerk_car_lift.jpg" alt="1992 KORVUS 2000 GT on 2-Post Hydraulic Lift" />
+            <div class="img-badge">HERO CENTERPIECE &mdash; 1992 KORVUS 2000 GT &amp; 4-Ton Lift</div>
+          </div>
+          <div class="spot-side">
+            <div class="spot-side-item" data-lightbox-src="assets/img/kronwerk_workbench.jpg" data-lightbox-cap="KIT_Workbench_Loaded &mdash; 4K Steel-Oak Workbench, Articulated Bench Vise, Parts Washer &amp; Hand Tools">
+              <img src="assets/img/kronwerk_workbench.jpg" alt="KRONWERK Workbench and Hand Tools Close-Up" />
+              <div class="img-badge">4K WORKBENCH &amp; PRECISION TOOLS</div>
+            </div>
+            <div class="spot-side-item" data-lightbox-src="assets/img/kronwerk_night.jpg" data-lightbox-cap="Mood 3: Late-Night Worklamp Shift &mdash; 3 Live Lighting Moods Included">
+              <img src="assets/img/kronwerk_night.jpg" alt="KRONWERK Late-Night Worklamp Lighting Mood" />
+              <div class="img-badge">3 LIVE LIGHTING MOODS (MORNING / DAY / NIGHT)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spot-body">
+          <div class="spot-head">
+            <div>
+              <div class="badge-row">
+                <span class="chip chip-amber">NEW &bull; AA Realistic PBR</span>
+                <span class="chip chip-green">100% Non-AI Handcrafted</span>
+                <span class="chip chip-blue">URP / HDRP / Built-in &bull; FBX &bull; GLB &bull; Blend</span>
+              </div>
+              <h3>KRONWERK &mdash; Realistic Heavy Workshop &amp; Auto Garage</h3>
+            </div>
+            <a class="btn btn-primary" href="#contact">Get Release Updates</a>
+          </div>
+
+          <p class="spot-desc">
+            A complete 12m &times; 8m modular automotive service bay featuring 64 handcrafted unique assets + 2 bonus texture variants:
+            the open-hood 1992 KORVUS 2000 GT hero sedan, 4-ton 2-post lift, 2-ton engine hoist, motorized wheel balancer,
+            ECU diagnostic cart, solvent parts washer, steel-oak workbench, articulated flammables cabinet &amp; bench vise,
+            Warren roof trusses, clerestory windows, and 4 drag-and-drop pre-assembled station kits.
+          </p>
+
+          <div class="spot-metrics">
+            <div class="smet"><div class="sv">64 + 2</div><div class="sk">Unique Assets + Variants</div></div>
+            <div class="smet"><div class="sv">192 FBX</div><div class="sk">3-Tier LOD0 / LOD1 / LOD2</div></div>
+            <div class="smet"><div class="sv">4K &amp; 2K</div><div class="sk">Multi-Engine PBR Maps</div></div>
+            <div class="smet"><div class="sv">12m &times; 8m</div><div class="sk">Playable Bay (119 Inst.)</div></div>
+            <div class="smet"><div class="sv">37 / 37</div><div class="sk">Zero Warnings / Errors</div></div>
+          </div>
+
+          <div class="brands-bar">
+            <strong>9 Original IP-Free Brands:</strong>
+            <span class="brand-tag">KRONWERK</span>
+            <span class="brand-tag">KORVUS</span>
+            <span class="brand-tag">VALTOREX</span>
+            <span class="brand-tag">FERROGRIP</span>
+            <span class="brand-tag">VOLTGUARD</span>
+            <span class="brand-tag">SOLVEX</span>
+            <span class="brand-tag">TREADLINE</span>
+            <span class="brand-tag">PYROSHIELD</span>
+            <span class="brand-tag">STAHLBOX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FULL CATALOG ================= -->
+  <section id="catalog">
+    <div class="container">
+      <div class="sec-top">
+        <div>
+          <div class="sec-kicker">Complete Studio Library</div>
+          <h2>Commercial Environment &amp; Prop Packs</h2>
+          <p>Click any showcase image to inspect full-resolution artwork, or filter packs by art style and genre.</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter asset packs">
+          <button class="fbtn active" type="button" data-filter="all">All Packs (5)</button>
+          <button class="fbtn" type="button" data-filter="realistic">AA Realistic (1)</button>
+          <button class="fbtn" type="button" data-filter="stylized-sim">Stylized Sim (3)</button>
+          <button class="fbtn" type="button" data-filter="outdoor">Outdoor Biome (1)</button>
+        </div>
+      </div>
+
+      <div class="cards" id="catalogGrid">
+        <!-- 1. KRONWERK -->
+        <article class="card featured-wide" data-category="realistic">
+          <div class="card-media" data-lightbox-src="assets/img/kronwerk_overview.jpg" data-lightbox-cap="KRONWERK Complete 64-Asset + 2-Variant Studio Overview Grid">
+            <img src="assets/img/kronwerk_hero.jpg" alt="KRONWERK Realistic Heavy Workshop &amp; Auto Garage" />
+            <div class="card-corner aa">AA Realistic PBR</div>
+          </div>
           <div class="card-body">
-            <div class="card-tag">261 Modular Assets &bull; 9 Tiers</div>
-            <h3>DeckVault &mdash; Stylized TCG, Collectibles &amp; Gacha Shop</h3>
+            <div class="card-meta">64 Assets + 2 Variants &bull; 192 LOD Meshes &bull; 4K/2K PBR</div>
+            <h3>KRONWERK &mdash; Heavy Workshop &amp; Auto Garage</h3>
             <p>
-              A complete 24m &times; 20m boutique hobby store and 36m &times; 30m urban lot featuring
-              a flagship cashier counter, stocked retail gondolas, tournament arena, coffee pantry,
-              gacha &amp; claw arcade, and grading lab with playable Unity 6 URP systems.
+              Grounded realistic 12m &times; 8m service bay with open-hood 1992 KORVUS 2000 GT hero car,
+              4-ton 2-post lift, 2-ton hoist, wheel balancer, ECU diagnostic cart, articulated props,
+              3 live lighting moods, and Free 8-Asset Lite sample.
             </p>
             <div class="specs">
-              <span class="sp">261 Prefabs</span>
-              <span class="sp">73 Shared PBR Materials</span>
-              <span class="sp">3 Live Lighting Moods</span>
-              <span class="sp">Interactive Pack Rip &amp; Holo</span>
+              <span class="sp">4K &amp; 2K Multi-Engine PBR</span>
+              <span class="sp">3-Tier LODGroups</span>
+              <span class="sp">4 Station Kits</span>
+              <span class="sp">9 Fictional Brands</span>
             </div>
           </div>
         </article>
 
-        <article class="card">
-          <img src="assets/img/markethall_hero.jpg" alt="Market Hall Stylized Supermarket" />
+        <!-- 2. Stylized Island Biome -->
+        <article class="card" data-category="outdoor">
+          <div class="card-media" data-lightbox-src="assets/img/island_hero.jpg" data-lightbox-cap="Stylized Island Biome &mdash; 256m x 256m Playable Coastal Island, Forest &amp; Camp">
+            <img src="assets/img/island_hero.jpg" alt="Stylized Island Biome Coastal Forest Survival Pack" />
+            <div class="card-corner">Outdoor &amp; Survival</div>
+          </div>
           <div class="card-body">
-            <div class="card-tag">215 Modular Assets &bull; 9 Tiers</div>
-            <h3>Market Hall &mdash; Stylized Supermarket &amp; Grocery Pack</h3>
+            <div class="card-meta">216 Modular Prefabs &bull; 9 Tiers &bull; 5 Custom Shaders</div>
+            <h3>Stylized Island Biome &mdash; Coastal Forest &amp; Camp</h3>
+            <p>
+              A vibrant 256m &times; 256m playable coastal island featuring stratified climbing cliffs,
+              71,878 GPU-instanced foliage blades, crashed bush-plane, rope bridges, ziplines, camp gear,
+              custom water/foliage/sky shaders, and 3 live lighting moods.
+            </p>
+            <div class="specs">
+              <span class="sp">216 Prefabs</span>
+              <span class="sp">5 Custom URP Shaders</span>
+              <span class="sp">Playable Cliff Climber</span>
+              <span class="sp">13 Pre-Grouped Kits</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. BurgerBite -->
+        <article class="card" data-category="stylized-sim">
+          <div class="card-media" data-lightbox-src="assets/img/burgerbite_hero.jpg" data-lightbox-cap="BurgerBite &mdash; 36m x 28m Fast Food Restaurant &amp; 360-Degree Drive-Thru Lot">
+            <img src="assets/img/burgerbite_hero.jpg" alt="BurgerBite Stylized Fast Food &amp; Drive-Thru" />
+            <div class="card-corner">Stylized Sim</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">230 Modular Prefabs &bull; 9 Tiers &bull; 72 Shared PBR Mats</div>
+            <h3>BurgerBite &mdash; Fast Food Restaurant &amp; Drive-Thru</h3>
+            <p>
+              Complete 36m &times; 28m stylized burger restaurant and 360&deg; drive-thru lot with full
+              commercial kitchen, dining booths, stylized customer vehicles, outdoor patio, 6&times; 2K
+              vector packaging atlases, and interactive BurgerBuilderStation.
+            </p>
+            <div class="specs">
+              <span class="sp">230 Prefabs</span>
+              <span class="sp">419-Object Demo Lot</span>
+              <span class="sp">2K Vector Menus</span>
+              <span class="sp">Interactive Kitchen</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. DeckVault -->
+        <article class="card" data-category="stylized-sim">
+          <div class="card-media" data-lightbox-src="assets/img/deckvault_sections.jpg" data-lightbox-cap="DeckVault &mdash; 6 Architectural Zones: Cashier, Retail Gondolas, Arena, Pantry &amp; Grading Lab">
+            <img src="assets/img/deckvault_grand.jpg" alt="DeckVault Stylized TCG &amp; Collectibles Shop" />
+            <div class="card-corner">Stylized Sim</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">261 Modular Prefabs &bull; 9 Tiers &bull; 73 Shared PBR Mats</div>
+            <h3>DeckVault &mdash; Stylized TCG, Collectibles &amp; Gacha Shop</h3>
+            <p>
+              A complete 24m &times; 20m boutique hobby store and 36m &times; 30m urban lot featuring a
+              flagship cashier counter, stocked retail gondolas, tournament arena, coffee pantry,
+              gacha &amp; claw arcade, and grading lab with playable Pack Rip &amp; Holo showcase.
+            </p>
+            <div class="specs">
+              <span class="sp">261 Prefabs</span>
+              <span class="sp">Interactive Pack Rip</span>
+              <span class="sp">3 Live Lighting Moods</span>
+              <span class="sp">100% Original TCG Art</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. FreshMart / Market Hall -->
+        <article class="card" data-category="stylized-sim">
+          <div class="card-media" data-lightbox-src="assets/img/freshmart_hero.jpg" data-lightbox-cap="FreshMart / Market Hall &mdash; Modular Stylized Supermarket &amp; Grocery Aisles">
+            <img src="assets/img/freshmart_hero.jpg" alt="FreshMart Stylized Supermarket &amp; Grocery Pack" />
+            <div class="card-corner">Stylized Sim</div>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">215 Modular Prefabs &bull; 9 Tiers &bull; 2m / 4m Metric Grid</div>
+            <h3>FreshMart &mdash; Stylized Supermarket &amp; Grocery Pack</h3>
             <p>
               A modular stylized supermarket environment complete with produce islands, refrigerated
-              aisles, bakery &amp; deli counters, checkout lanes, backroom logistics, and urban
-              exterior parking designed for shop simulator and tycoon games.
+              aisles, bakery &amp; deli counters, checkout lanes, backroom logistics, 2K original vector
+              packaging, and urban parking lot built for shop simulator &amp; tycoon games.
             </p>
             <div class="specs">
               <span class="sp">215 Prefabs</span>
               <span class="sp">2K Vector Packaging</span>
-              <span class="sp">Modular 2m / 4m Grid</span>
               <span class="sp">Smart Colliders &amp; LOD</span>
+              <span class="sp">Backroom &amp; Exterior</span>
             </div>
           </div>
         </article>
@@ -228,52 +821,93 @@
     </div>
   </section>
 
+  <!-- ================= STANDARDS & PIPELINE ================= -->
   <section id="standards">
     <div class="container">
-      <div class="sec-head">
-        <h2>Studio Quality &amp; Technical Standards</h2>
-        <p>Every pack is verified against strict geometry, material, and engine-compatibility checklists.</p>
+      <div class="sec-top">
+        <div>
+          <div class="sec-kicker">Engineering &amp; Craft</div>
+          <h2>Studio Quality &amp; Multi-Engine Pipeline</h2>
+          <p>Every KitBuddy release is engineered to drop straight into commercial production with zero cleanup.</p>
+        </div>
       </div>
+
       <div class="standards">
         <div class="std-box">
-          <h3>Clean Metric Architecture</h3>
-          <p>Real-world 1 unit = 1 meter scale, 2m/4m snapping, floor pivots at Y = 0, and baked Y-up FBX orientation.</p>
+          <div class="std-num">01 // ZERO AI POLICY</div>
+          <h3>100% Handcrafted &amp; IP-Free</h3>
+          <p>Zero generative AI across meshes, PBR textures, decals, covers, or SFX. Every brand label and poster is original and safe for commercial release.</p>
         </div>
         <div class="std-box">
-          <h3>Shared PBR &amp; 2K Atlases</h3>
-          <p>Deduplicated shared materials with 1K seamless OpenGL PBR maps (Albedo, Normal, Roughness) and crisp 2K vector signage.</p>
+          <div class="std-num">02 // PRECISION METRICS</div>
+          <h3>1m Grid &amp; 3-Tier LODs</h3>
+          <p>Real-world 1 unit = 1 meter scale, floor pivots grounded at 0, fitted Box &amp; Mesh colliders, clean UVs, and automated LOD0 / LOD1 / LOD2 chains.</p>
         </div>
         <div class="std-box">
-          <h3>Documentation &amp; Support</h3>
-          <p>Every release ships with an illustrated PDF setup manual, organized prefabs, and responsive developer support.</p>
+          <div class="std-num">03 // ENGINE PARITY</div>
+          <h3>Multi-Engine PBR Ready</h3>
+          <p>Ships with URP / HDRP / Built-In 1-Click Auto-Setup, Unreal DirectX &amp; Packed ORM maps, glTF 2.0 (.glb) for Godot/WebGL, and native Blender source.</p>
+        </div>
+        <div class="std-box">
+          <div class="std-num">04 // PLAYABLE DEMOS</div>
+          <h3>Manuals &amp; Starter Samples</h3>
+          <p>Illustrated PDF documentation, interactive FPS walkthrough scenes with live lighting moods, plus Free Lite samples so you can test before upgrading.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ================= STOREFRONTS & SUPPORT ================= -->
   <section id="contact">
     <div class="container">
-      <div class="contact-card">
-        <div>
-          <h3>Developer Support &amp; Inquiries</h3>
-          <p>
-            Need technical assistance with any Kit Buddy Studio asset pack, render pipeline setup
-            (URP / HDRP / Built-in), or custom project questions? Reach out directly via email and
-            include your invoice or asset name for priority support.
-          </p>
+      <div class="stores-grid">
+        <div class="store-panel">
+          <div>
+            <div class="sec-kicker">Official Distribution</div>
+            <h3>Available Across Major 3D Marketplaces</h3>
+            <p>
+              Test our Free Starter Samples on itch.io, or grab full multi-engine commercial bundles
+              across our official storefronts with identical handcrafted quality and license safety.
+            </p>
+          </div>
+          <div class="store-links">
+            <a class="slink" href="https://kitbuddy.itch.io/" target="_blank" rel="noopener">
+              <strong>itch.io Store</strong>
+              <span>Full Packs &amp; Free Lite</span>
+            </a>
+            <a class="slink" href="https://assetstore.unity.com/packages/slug/450764" target="_blank" rel="noopener">
+              <strong>Asset Store</strong>
+              <span>URP / HDRP Native</span>
+            </a>
+            <a class="slink" href="https://github.com/kitbuddyshowroom/showcase" target="_blank" rel="noopener">
+              <strong>GitHub Showcase</strong>
+              <span>Portfolio &amp; Updates</span>
+            </a>
+          </div>
         </div>
-        <div class="contact-info">
+
+        <div class="contact-panel">
           <div>
-            <span class="lbl">Support Email</span>
-            <span class="val"><a href="mailto:diannahumarury@gmail.com">diannahumarury@gmail.com</a></span>
+            <div class="sec-kicker">Developer Support</div>
+            <h3>Support &amp; Custom Inquiries</h3>
+            <p>
+              Need assistance with render pipeline setup (URP / HDRP / Built-in / UE5 / Godot),
+              prefab integration, or custom asset requests? Reach out directly by email.
+            </p>
           </div>
-          <div>
-            <span class="lbl">Response Time</span>
-            <span class="val">Within 24&ndash;48 Business Hours</span>
-          </div>
-          <div>
-            <span class="lbl">Supported Pipelines</span>
-            <span class="val">Unity 6 URP, HDRP, Built-in &bull; FBX / glTF 2.0</span>
+          <div class="contact-list">
+            <div>
+              <span class="cl-lbl">Support Email</span>
+              <span class="cl-val"><a href="mailto:diannahumarury@gmail.com">diannahumarury@gmail.com</a></span>
+            </div>
+            <div>
+              <span class="cl-lbl">Response Time</span>
+              <span class="cl-val">Within 24&ndash;48 Business Hours</span>
+            </div>
+            <div>
+              <span class="cl-lbl">Supported Formats</span>
+              <span class="cl-val">URP / HDRP / Built-in &bull; FBX &bull; glTF 2.0 (.glb) &bull; Blender</span>
+            </div>
           </div>
         </div>
       </div>
@@ -281,10 +915,100 @@
   </section>
 
   <footer>
-    <div class="container">
-      &copy; 2026 Kit Buddy Studio. All original fictional brands &amp; 3D assets crafted without generative AI.
+    <div class="container foot-row">
+      <div class="foot-brand">
+        <img src="assets/img/kitbuddy_head.png" alt="KitBuddy" />
+        <span>&copy; 2026 KitBuddy Studio. 100% Handcrafted Non-AI 3D Asset Kits.</span>
+      </div>
+      <div>All fictional brands, vehicles &amp; packaging are original IP-free studio works.</div>
     </div>
   </footer>
 
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="lb-inner">
+      <img id="lbImg" src="" alt="Preview" />
+      <div class="lb-bar">
+        <div class="lb-cap" id="lbCap"></div>
+        <div class="lb-ctrls">
+          <button class="lb-btn" id="lbPrev" type="button">&larr; Prev</button>
+          <button class="lb-btn" id="lbNext" type="button">Next &rarr;</button>
+          <button class="lb-btn" id="lbClose" type="button">Close &times;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Hero Interactive Stage Switcher
+      const heroMainImg = document.getElementById("heroMainImg");
+      const heroStageMain = document.getElementById("heroStageMain");
+      const heroCapTitle = document.getElementById("heroCapTitle");
+      const heroCapSub = document.getElementById("heroCapSub");
+      const thumbs = Array.from(document.querySelectorAll(".sthumb"));
+
+      thumbs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          thumbs.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          heroMainImg.src = btn.dataset.src;
+          heroCapTitle.innerHTML = btn.dataset.title;
+          heroCapSub.innerHTML = btn.dataset.sub;
+          heroStageMain.dataset.lightboxSrc = btn.dataset.src;
+          heroStageMain.dataset.lightboxCap = btn.dataset.title + " — " + btn.dataset.sub;
+        });
+      });
+
+      // 2. Catalog Category Filter
+      const filterBtns = Array.from(document.querySelectorAll(".fbtn"));
+      const cards = Array.from(document.querySelectorAll("#catalogGrid .card"));
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const cat = btn.dataset.filter;
+          filterBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          cards.forEach(function (card) {
+            if (cat === "all" || card.dataset.category === cat) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      // 3. Lightbox Modal Gallery
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      const lbTriggers = Array.from(document.querySelectorAll("[data-lightbox-src]"));
+      let curIdx = 0;
+
+      function openLb(index) {
+        curIdx = (index + lbTriggers.length) % lbTriggers.length;
+        const el = lbTriggers[curIdx];
+        lbImg.src = el.dataset.lightboxSrc;
+        lbCap.innerHTML = el.dataset.lightboxCap || "";
+        lb.classList.add("open");
+      }
+
+      lbTriggers.forEach(function (el, idx) {
+        el.addEventListener("click", function () { openLb(idx); });
+      });
+
+      document.getElementById("lbPrev").addEventListener("click", function () { openLb(curIdx - 1); });
+      document.getElementById("lbNext").addEventListener("click", function () { openLb(curIdx + 1); });
+      document.getElementById("lbClose").addEventListener("click", function () { lb.classList.remove("open"); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) lb.classList.remove("open"); });
+      document.addEventListener("keydown", function (e) {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") lb.classList.remove("open");
+        if (e.key === "ArrowLeft") openLb(curIdx - 1);
+        if (e.key === "ArrowRight") openLb(curIdx + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
